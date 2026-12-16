@@ -1,0 +1,27 @@
+digraph U {
+ rankdir=BT; dpi=140; nodesep=0.45; ranksep=0.7;
+ node [shape=record, fontname="DejaVu Sans", fontsize=10];
+ edge [fontname="DejaVu Sans", fontsize=9];
+ Producto [label="{«abstract»\nProducto|- codigo : String\l- nombre : String\l- precio : double\l- stock : int\l|+ calcularPrecioVenta() : double\l+ getTipo() : String\l+ getDetalle() : String\l}"];
+ Perecible [label="{ProductoPerecible|- fechaVencimiento : LocalDate\l|+ estaVencido() : boolean\l+ calcularPrecioVenta() : double\l}"];
+ Electronico [label="{ProductoElectronico|- mesesGarantia : int\l|+ getDetalle() : String\l}"];
+ Repo [label="{«interface»\nRepositorioProductos|+ guardar(p : Producto)\l+ buscarPorCodigo(c : String) : Producto\l+ listar() : List\<Producto\>\l+ eliminar(c : String) : boolean\l}"];
+ Memoria [label="{RepositorioProductosMemoria|- productos : Map\<String, Producto\>\l}"];
+ Servicio [label="{ServicioProductos|+ registrar(p : Producto)\l+ obtener(c : String) : Producto\l+ buscarPorNombre(t : String) : List\l+ listarPorNombre() : List\l+ listarPorPrecio() : List\l+ actualizarPrecio(c, precio)\l+ aumentarStock(c, cantidad)\l+ descontarStock(c, cantidad)\l+ eliminar(c : String)\l+ calcularValorInventario() : double\l}"];
+ node [style=dashed];
+ Persona [label="{«abstract»\nPersona|- dni : String\l- nombre : String\l|+ getDescripcion() : String\l}"];
+ Cliente [label="{Cliente|- correo : String\l|+ calcularDescuento(monto) : double\l}"];
+ Frecuente [label="{ClienteFrecuente|+ calcularDescuento(monto) : double\l}"];
+ Venta [label="{Venta|- numero : int\l- fecha : LocalDate\l|+ agregarDetalle(p, cantidad)\l+ calcularTotal() : double\l}"];
+ Detalle [label="{DetalleVenta|- cantidad : int\l- precioUnitario : double\l|+ calcularSubtotal() : double\l}"];
+ Perecible -> Producto [arrowhead=onormal];
+ Electronico -> Producto [arrowhead=onormal];
+ Memoria -> Repo [arrowhead=onormal, style=dashed];
+ Servicio -> Repo [arrowhead=vee, label="usa"];
+ Repo -> Producto [arrowhead=vee, style=dashed, label="almacena"];
+ Cliente -> Persona [arrowhead=onormal];
+ Frecuente -> Cliente [arrowhead=onormal];
+ Venta -> Cliente [arrowhead=vee, label="* → 1"];
+ Detalle -> Venta [arrowhead=diamond, label="1..*"];
+ Detalle -> Producto [arrowhead=vee, label="* → 1"];
+}
