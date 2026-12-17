@@ -153,7 +153,7 @@ Para ejecutar el proyecto es necesario contar con **Java JDK 21** e **IntelliJ I
 ## 11. Video de exposición
 En el siguiente enlace se encuentra el video de exposición grupal, donde se presenta el desarrollo del proyecto, las funcionalidades implementadas y las decisiones tomadas durante su elaboración:
 
-* **Enlace del video:** LINK
+* **Enlace del video:** https://youtu.be/mXhDPVprZ78?si=yWzSocusqTyrrutS
 
 ## 12. Repositorio
 * **GitHub:** https://github.com/Anleg1/EI.git
