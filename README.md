@@ -1,7 +1,7 @@
 # Sistema de Gestión de Productos, Clientes y Ventas
 
 ## 1. Descripción del proyecto
-El presente proyecto consiste en desarrollar un sistema de gestión de productos, clientes y ventas utilizando el lenguaje de programación Java. El sistema permite administrar el inventario de productos (electrónicos y perecibles), la cartera de clientes (regulares y frecuentes) y el registro de ventas con cálculo automático de IGV, descuentos por tipo de cliente y por próximo vencimiento, emisión de boletas y resumen estadístico.
+El presente proyecto consiste en desarrollar un sistema de gestión de productos, clientes y ventas utilizando el lenguaje de programación Java. El sistema permite administrar el inventario de productos , la cartera de clientes y el registro de ventas con cálculo automático de IGV, descuentos por tipo de cliente y por próximo vencimiento, emisión de boletas y resumen estadístico.
 
 El proyecto se desarrolla como parte de la **Evaluación Integral Final** del curso **Programación Orientada a Objetos**, integrando los conocimientos adquiridos durante el ciclo: encapsulamiento, herencia, clases abstractas, interfaces, polimorfismo, composición, colecciones, validaciones y manejo de excepciones.
 
@@ -10,8 +10,8 @@ Desarrollar una aplicación integral en Java por consola que permita gestionar p
 
 **Objetivos específicos:**
 * Modelar entidades con encapsulamiento, validaciones y relaciones de herencia y composición.
-* Aplicar clases abstractas, interfaces y polimorfismo para resolver reglas de negocio (descuentos e IGV).
-* Almacenar, buscar, recorrer, ordenar y eliminar información mediante colecciones (`LinkedHashMap` y `ArrayList`).
+* Aplicar clases abstractas, interfaces y polimorfismo para resolver reglas de negocio .
+* Almacenar, buscar, recorrer, ordenar y eliminar información mediante colecciones.
 * Integrar los módulos de productos, clientes y ventas en una interfaz de consola unificada.
 * Desacoplar la lógica de negocio del almacenamiento mediante interfaces de repositorio.
 
@@ -100,4 +100,66 @@ EvaluacionFinal/
 | Funcionalidad | Descripción |
 | --- | --- |
 | Gestión de productos | Registro (perecibles y electrónicos), listado ordenado por nombre o precio, búsqueda por nombre, actualización de precio/stock, eliminación y cálculo del valor del inventario. |
-| Gestión de clientes | Registro (regulares y frecuentes), listado con cálculo de descuento, búsqueda por DNI o nombre y
+| Gestión de clientes | Registro (regulares y frecuentes), listado con cálculo de descuento, búsqueda por DNI o nombre y eliminación. |
+| Registro de ventas | Carrito interactivo para agregar/quitar productos, validación de stock y productos vencidos, confirmación y emisión de boleta (`V0001`). |
+| Cálculos automáticos | Cálculo de IGV (18 %), descuento del 20 % en perecibles próximos a vencer y descuento del 10 % para clientes frecuentes. |
+| Consultas y resumen | Historial de ventas, consulta por número de boleta o DNI, ordenamiento de mayor a menor y resumen con total vendido, promedio, venta mayor y unidades por producto. |
+
+## 7. Datos utilizados para las pruebas
+Al iniciar `Main.java`, el sistema precarga los siguientes registros en memoria:
+
+### Productos
+| Código | Producto | Tipo | Precio sin IGV | Stock | Detalle |
+| --- | --- | --- | --- | --- | --- |
+| P001 | Teclado mecánico | Electrónico | 120.00 | 12 | Garantía: 18 meses |
+| P002 | Webcam Full HD | Electrónico | 95.00 | 8 | Garantía: 12 meses |
+| P003 | Café molido 250g | Perecible | 18.50 | 25 | Vence en 60 días |
+| P004 | Queso fresco 500g | Perecible | 14.00 | 10 | Vence en 4 días (20 % desc.) |
+| P005 | Jugo de naranja 1L | Perecible | 6.80 | 6 | Vencido hace 1 día |
+
+### Clientes
+| DNI | Nombre | Correo | Tipo | Descuento |
+| --- | --- | --- | --- | --- |
+| 45891234 | Valeria Mendoza | valeria.mendoza@correo.com | Regular | 0 % |
+| 72345619 | Diego Salazar | diego.salazar@correo.com | Frecuente | 10 % |
+| 70918273 | Camila Vargas | camila.vargas@correo.com | Frecuente | 10 % |
+
+## 8. Instrucciones de ejecución
+Para ejecutar el proyecto es necesario contar con **Java JDK 21** e **IntelliJ IDEA**.
+
+**Procedimiento:**
+1. Descargar o clonar el repositorio de GitHub:
+   ```bash
+   git clone https://github.com/Anleg1/EI.git
+   ```
+2. Abrir **IntelliJ IDEA** y seleccionar la opción **Open**.
+3. Seleccionar la carpeta del proyecto.
+4. Esperar a que IntelliJ IDEA cargue la configuración del proyecto Maven.
+5. Ubicar el archivo `Main.java` dentro del paquete `pe.edu.isil`.
+6. Ejecutar el archivo seleccionando la opción **Run 'Main.main()'**.
+7. Navegar por el menú principal en la consola para probar los módulos de Productos, Clientes y Ventas.
+
+## 9. Justificación del diseño y las colecciones
+* **Arquitectura por capas e interfaces:** Separar el proyecto en `modelo`, `repositorio`, `servicio` y `ui` permite que la lógica de negocio dependa de interfaces (`Repositorio*`) y no de una implementación fija. Así, es posible cambiar el almacenamiento en memoria por una base de datos real (JDBC/JPA) sin modificar los servicios ni los menús.
+* **Uso de `LinkedHashMap` y `ArrayList`:** Se utilizó `LinkedHashMap` en los repositorios en memoria para garantizar búsquedas rápidas por clave única (`codigo`, `dni`, `numero`) manteniendo el orden de inserción, y `ArrayList` en las listas de detalles de venta y ordenamientos con `Comparator`.
+* **Polimorfismo:** `Venta` llama a `cliente.calcularDescuento(...)` y `DetalleVenta` llama a `producto.calcularPrecioVenta(...)` sin depender de condicionales `if/else` por tipo de subclase, lo que facilita agregar nuevas categorías o tipos de cliente en el futuro.
+
+## 10. Integrantes del equipo
+* Jorge Jerson Benito Mayhua 
+* Franco Andrés Diaz Carreal 
+* David Jared Damazo Valdeos 
+* Miguel Angel Caycho Roque
+
+## 11. Video de exposición
+En el siguiente enlace se encuentra el video de exposición grupal, donde se presenta el desarrollo del proyecto, las funcionalidades implementadas y las decisiones tomadas durante su elaboración:
+
+* **Enlace del video:** LINK
+
+## 12. Repositorio
+* **GitHub:** https://github.com/Anleg1/EI.git
+
+---
+**Curso:** Programación Orientada a Objetos  
+**Evaluación:** Evaluación Integral Final  
+**Institución:** ISIL  
+**Proyecto:** Sistema de Gestión de Productos, Clientes y Ventas
