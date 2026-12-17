@@ -30,6 +30,8 @@ Desarrollar una aplicación Java que registre productos y clientes, procese vent
 3. El precio de venta incluye IGV (18 %).
 4. Un perecible que vence en 7 días o menos tiene 20 % de descuento.
 5. No se vende un producto vencido ni más unidades que el stock.
+6. Una venta debe tener al menos un producto; el stock se descuenta solo al confirmarla.
+7. El precio unitario se fija al agregar el producto a la venta; el total resta el descuento del cliente y se desglosa en operación gravada e IGV.
 
 ## Clases principales y justificación
 - `Producto` es abstracta porque todo producto real es de un tipo concreto.
@@ -38,8 +40,10 @@ Desarrollar una aplicación Java que registre productos y clientes, procese vent
 - `calcularPrecioVenta()` se comporta distinto en los perecibles (**polimorfismo**).
 - `RepositorioProductos` es una interfaz: permite cambiar la memoria por JDBC/JPA sin tocar las reglas.
 - `ServicioProductos` concentra las reglas y usa colecciones (`List`, `Map`).
+- `Venta` se compone de `DetalleVenta` (**composición**) y delega el descuento en `Cliente.calcularDescuento()`: un `ClienteFrecuente` responde distinto (**polimorfismo**).
+- `ServicioVentas` valida todas las líneas antes de descontar stock y calcula el resumen (total, promedio, venta mayor, unidades por producto con `Map`).
 
 ## Diagrama UML
 ![Diagrama de clases](uml.png)
 
-Las cajas con línea continua ya están programadas. Las punteadas son la propuesta para clientes y ventas, y deben ajustarse a lo que implementen los integrantes 2 y 3.
+Las cajas con línea continua ya están programadas. Las punteadas son la propuesta para clientes y deben ajustarse a lo que implementó el integrante 2.

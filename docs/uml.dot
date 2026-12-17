@@ -12,8 +12,12 @@ digraph U {
  Persona [label="{«abstract»\nPersona|- dni : String\l- nombre : String\l|+ getDescripcion() : String\l}"];
  Cliente [label="{Cliente|- correo : String\l|+ calcularDescuento(monto) : double\l}"];
  Frecuente [label="{ClienteFrecuente|+ calcularDescuento(monto) : double\l}"];
- Venta [label="{Venta|- numero : int\l- fecha : LocalDate\l|+ agregarDetalle(p, cantidad)\l+ calcularTotal() : double\l}"];
- Detalle [label="{DetalleVenta|- cantidad : int\l- precioUnitario : double\l|+ calcularSubtotal() : double\l}"];
+ node [style=solid];
+ Venta [label="{Venta|- numero : int\l- fecha : LocalDate\l- cliente : Cliente\l- detalles : List\<DetalleVenta\>\l|+ agregarDetalle(p : Producto, cantidad : int)\l+ quitarDetalle(codigo : String) : boolean\l+ calcularSubtotal() : double\l+ calcularDescuento() : double\l+ calcularTotal() : double\l+ calcularBaseImponible() : double\l+ calcularIgv() : double\l}"];
+ Detalle [label="{DetalleVenta|- producto : Producto\l- cantidad : int\l- precioUnitario : double\l|+ calcularSubtotal() : double\l}"];
+ RepoVentas [label="{«interface»\nRepositorioVentas|+ guardar(v : Venta)\l+ buscarPorNumero(n : int) : Venta\l+ listar() : List\<Venta\>\l}"];
+ MemoriaVentas [label="{RepositorioVentasMemoria|- ventas : Map\<Integer, Venta\>\l}"];
+ ServVentas [label="{ServicioVentas|+ iniciarVenta(dni) : Venta\l+ agregarProducto(v, codigo, cantidad)\l+ quitarProducto(v, codigo)\l+ confirmar(v : Venta)\l+ obtener(numero) : Venta\l+ listarPorCliente(dni) : List\l+ listarPorTotal() : List\l+ calcularTotalVendido() : double\l+ calcularPromedioVenta() : double\l+ calcularVentaMayor() : double\l+ calcularUnidadesPorProducto() : Map\l}"];
  Perecible -> Producto [arrowhead=onormal];
  Electronico -> Producto [arrowhead=onormal];
  Memoria -> Repo [arrowhead=onormal, style=dashed];
@@ -24,4 +28,8 @@ digraph U {
  Venta -> Cliente [arrowhead=vee, label="* → 1"];
  Detalle -> Venta [arrowhead=diamond, label="1..*"];
  Detalle -> Producto [arrowhead=vee, label="* → 1"];
+ MemoriaVentas -> RepoVentas [arrowhead=onormal, style=dashed];
+ ServVentas -> RepoVentas [arrowhead=vee, label="usa"];
+ ServVentas -> Servicio [arrowhead=vee, label="usa"];
+ RepoVentas -> Venta [arrowhead=vee, style=dashed, label="almacena"];
 }
